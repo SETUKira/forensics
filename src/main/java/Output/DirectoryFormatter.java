@@ -36,4 +36,8 @@ public class DirectoryFormatter {
         return Files.createDirectory(resultsDir);
 
     }
+    public Path getScansDir()
+    {
+        return scans_dir;
+    }
 }

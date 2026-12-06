@@ -3,6 +3,7 @@ import Serializer.JsonSerializer;
 import model.Bodies;
 import model.Content;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -15,8 +16,12 @@ import java.util.HexFormat;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Stream;
 
+import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.Loader;
+import org.apache.pdfbox.text.PDFTextStripper;
 import org.apache.poi.xwpf.extractor.XWPFWordExtractor;
 import org.apache.poi.xwpf.usermodel.XWPFDocument;
+
 
 public class FileReader {
 
@@ -33,12 +38,11 @@ public class FileReader {
 
             Path resultsDir = dirForm.createResultsDir(); // create result dir see format in Output/DirectoryFormatter
             files.filter(Files::isRegularFile)
-                    .filter(path -> path.toString().endsWith(".txt") || path.toString().endsWith(".docx")) // filter only /.txt files
+                    .filter(path -> path.toString().endsWith(".txt") || path.toString().endsWith(".docx") || path.toString().endsWith(".pdf") || path.toString().endsWith(".md")) // filter only /.txt files
                     .forEach(path -> {
                         try {
                             String date = LocalDateTime.now().format(formatter);
-                            switch(getFileExtension(path))
-                            {
+                            switch (getFileExtension(path)) {
                                 case "docx": {
                                     InputStream iS = Files.newInputStream(path);
                                     XWPFDocument document = new XWPFDocument(iS);
@@ -49,15 +53,29 @@ public class FileReader {
                                             createContent(index, contentsDocX, "parsing", date)));
                                     // save array into relevant dir in JSON format
                                 }
-                                    break;
+                                break;
 
-                                case "txt": {
+                                case "txt", "md": {
                                     String contentsTxT = Files.readString(path).strip();
                                     IO.println(serializer.saveArrays(resultsDir,
                                             createBody(index, index2, path),
                                             createContent(index, contentsTxT, "parsing", date)));
                                 }
-                                    break;
+                                break;
+
+                                case "pdf": {
+                                    IO.println("path = " + path);
+                                    IO.println("filename = " + path.getFileName());
+                                    File file = new File(path.toString());
+                                    PDDocument document = Loader.loadPDF(file);
+                                    PDFTextStripper stripper = new PDFTextStripper();
+                                    String contentsPDF = stripper.getText(document);
+                                    document.close();
+                                    IO.println(serializer.saveArrays(resultsDir,
+                                            createBody(index, index2, path),
+                                            createContent(index, contentsPDF, "parsing", date)));
+                                }
+                                break;
 
                                 default:
                                     break;
@@ -87,8 +105,8 @@ public class FileReader {
                 sha256(path) // get files hash
         );
     }
-    public static Content createContent (AtomicInteger index, String contents, String method, String date)
-    {
+
+    public static Content createContent(AtomicInteger index, String contents, String method, String date) {
         return new Content( // init content obj
                 index.get(),
                 contents,
@@ -96,6 +114,7 @@ public class FileReader {
                 date
         );
     }
+
     public static String getFileExtension(Path path)// get file extension like ".txt"
     {
         String filename = path.getFileName().toString();

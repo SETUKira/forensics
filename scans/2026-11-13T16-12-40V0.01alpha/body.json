@@ -17,25 +17,41 @@
 }, {
   "id" : 2,
   "scanId" : 3,
+  "filename" : "test.pdf",
+  "extension" : "pdf",
+  "path" : "/Users/setu20117306/Desktop/testicals/test.pdf",
+  "fileSize" : 11028,
+  "fileHash" : "a73c4a8f50cb466f92a58de58f963aed492a921c77d24ec1796d747790472d9b"
+}, {
+  "id" : 3,
+  "scanId" : 4,
   "filename" : "txt2.txt",
   "extension" : "txt",
   "path" : "/Users/setu20117306/Desktop/testicals/txt2.txt",
   "fileSize" : 23,
   "fileHash" : "6c33b3260c8c34e095c320de142bc970aba37a53b7389495daafbed229ae430b"
 }, {
-  "id" : 3,
-  "scanId" : 4,
+  "id" : 4,
+  "scanId" : 5,
   "filename" : "txt3.txt",
   "extension" : "txt",
   "path" : "/Users/setu20117306/Desktop/testicals/txt3.txt",
   "fileSize" : 11,
   "fileHash" : "e65dbad9b505981cd6968c4bf5c7ccbc3848f7f0bb8b8752e7e3aa985f24ea49"
 }, {
-  "id" : 4,
-  "scanId" : 5,
+  "id" : 5,
+  "scanId" : 6,
   "filename" : "txt1.txt",
   "extension" : "txt",
   "path" : "/Users/setu20117306/Desktop/testicals/txt1.txt",
   "fileSize" : 10,
   "fileHash" : "a6b553fa381b229b95ce295576d65bb1267f1cf41cd313f5544ab7923a3ec981"
+}, {
+  "id" : 6,
+  "scanId" : 7,
+  "filename" : "test.md",
+  "extension" : "md",
+  "path" : "/Users/setu20117306/Desktop/testicals/test.md",
+  "fileSize" : 376,
+  "fileHash" : "eaeb480f1055d64c86331d25ccf5c737d9cca5d77b79854fd5609058c0458181"
 } ]
